@@ -1,0 +1,70 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function MiniAppTabs() {
+  const [activeTab, setActiveTab] = useState("Wallets");
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case "Wallets":
+        return (
+          <Card>
+            <CardContent className="p-4 space-y-2">
+              <p>💰 Հաշվեկշիռը: $0.00</p>
+              <p>📊 Ներդրված գումարը: $0.00</p>
+              <Button>📥 Դեպոզիտ անել</Button>
+              <p>💱 Վճարելու համար ուղարկեք USDT (TRC-20) այս հասցեին՝</p>
+              <pre className="bg-muted p-2 rounded">TJu2Dsrv4FA1cV4yUWTzbyFUqxX5hoHkec</pre>
+              <p>Կամ ուղարկեք Dash Coin այս հասցեին՝</p>
+              <pre className="bg-muted p-2 rounded">XkVBe3LuCe5vHDiAAc3jC494RykWSsueXn</pre>
+            </CardContent>
+          </Card>
+        );
+        );
+      case "Menu":
+        return (
+          <Card>
+            <CardContent className="p-4 space-y-2">
+              <p>⏳ Մնացյալ օրեր շահույթի համար: 0</p>
+              <p>📈 Շահույթը: $0.00</p>
+              <Button>💸 Հետ վերցնել</Button>
+              <p>📞 Կապ՝ @CryiptoEarnOficiall_support</p>
+            </CardContent>
+          </Card>
+        );
+      case "More":
+        return (
+          <Card>
+            <CardContent className="p-4 space-y-2">
+              <p>ℹ️ Ծրագրի մասին</p>
+              <p>📊 Վիճակագրություն</p>
+              <p>❓ ՀՏՀ</p>
+            </CardContent>
+          </Card>
+        );
+      case "Referral":
+        return (
+          <Card>
+            <CardContent className="p-4 space-y-2">
+              <p>🔗 Քո referral հղումը: https://t.me/CryiptoEarnBot?start=USERID</p>
+              <p>👥 Հրավիրված մարդիկ: 0</p>
+              <p>🎁 Բոնուս: $0.00</p>
+            </CardContent>
+          </Card>
+        );
+    }
+  };
+
+  return (
+    <div className="p-4">
+      <div className="grid grid-cols-2 gap-2 mb-4">
+        <Button variant={activeTab === "Wallets" ? "default" : "outline"} onClick={() => setActiveTab("Wallets")}>💼 Wallets</Button>
+        <Button variant={activeTab === "Menu" ? "default" : "outline"} onClick={() => setActiveTab("Menu")}>📋 Menu</Button>
+        <Button variant={activeTab === "More" ? "default" : "outline"} onClick={() => setActiveTab("More")}>➕ More</Button>
+        <Button variant={activeTab === "Referral" ? "default" : "outline"} onClick={() => setActiveTab("Referral")}>🎁 Referral</Button>
+      </div>
+      {renderContent()}
+    </div>
+  );
+}
